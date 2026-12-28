@@ -1,0 +1,45 @@
+{
+  "name": "@hiveplotlib/d3",
+  "version": "0.3.0",
+  "description": "D3.js visualization for hiveplotlib JSON exports",
+  "type": "module",
+  "main": "hive_plots_d3_viz.js",
+  "exports": {
+    ".": "./hive_plots_d3_viz.js",
+    "./element": "./hive_plot_element.js"
+  },
+  "scripts": {
+    "test": "vitest run --coverage",
+    "test:watch": "vitest",
+    "build": "esbuild hive_plots_d3_viz.js --bundle --minify --format=esm --external:https://cdn.jsdelivr.net/npm/d3@7/+esm --outfile=hive_plots_d3_viz.min.js && esbuild hive_plot_element.js --bundle --minify --format=esm --external:https://cdn.jsdelivr.net/npm/d3@7/+esm --outfile=hive_plot_element.min.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gjkoplik/hiveplotlib-javascript.git",
+    "directory": "packages/d3"
+  },
+  "homepage": "https://github.com/gjkoplik/hiveplotlib-javascript/tree/main/packages/d3",
+  "bugs": {
+    "url": "https://github.com/gjkoplik/hiveplotlib-javascript/issues"
+  },
+  "keywords": [
+    "hive-plot",
+    "d3",
+    "visualization",
+    "network",
+    "hiveplotlib"
+  ],
+  "author": "Gary Koplik",
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "files": [
+    "hive_plots_d3_viz.js",
+    "hive_plots_d3_viz.min.js",
+    "hive_plot_element.js",
+    "hive_plot_element.min.js",
+    "LICENSE",
+    "README.md"
+  ]
+}

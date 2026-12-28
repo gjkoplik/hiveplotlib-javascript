@@ -1,4 +1,4 @@
-# Hiveplotlib-JavaScript Change Log
+# @hiveplotlib/d3 Change Log
 
 All notable changes to this project will be documented in this file.
 

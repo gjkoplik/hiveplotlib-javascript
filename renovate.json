@@ -1,6 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended", ":enableVulnerabilityAlerts"],
+  "baseBranchPatterns": ["main", "d3"],
   "schedule": ["* * * * 1"],
   "timezone": "UTC",
   "automerge": false,
