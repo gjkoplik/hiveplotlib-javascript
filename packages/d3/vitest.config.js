@@ -10,9 +10,4 @@ export default defineConfig({
       reporter: ["text", "json-summary"],
     },
   },
-  resolve: {
-    alias: {
-      "https://cdn.jsdelivr.net/npm/d3@7/+esm": "d3",
-    },
-  },
 });

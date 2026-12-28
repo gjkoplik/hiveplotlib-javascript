@@ -17,7 +17,8 @@ import {
 import visualizeHivePlot from "../hive_plots_d3_viz.js";
 import * as d3 from "d3";
 
-vi.mock("https://cdn.jsdelivr.net/npm/d3@7/+esm", async (importOriginal) => {
+// copy the module so tests can spy on d3 functions
+vi.mock("d3", async (importOriginal) => {
   const actual = await importOriginal();
   return { ...actual };
 });

@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+# Unreleased
+
+## Fixed
+
+- The npm package now installs D3 as a normal dependency instead of importing it from a web address, which
+  failed in Node and in webpack's default setup. Both now work.
+
+## Changed
+
+- Loading the unbundled files (`hive_plots_d3_viz.js`, `hive_plot_element.js`) directly in a browser now needs an
+  [import map](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script/type/importmap) for `d3`. The
+  `.min.js` files work as before.
+
 # 0.3.0 (Released April 9, 2026)
 
 Added a `<hive-plot>` Web Component for framework-agnostic usage and semantic data attributes on all SVG elements for

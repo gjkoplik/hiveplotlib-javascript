@@ -144,16 +144,11 @@ Then copy the updated file into this repo's `packages/d3/tests/fixtures/` direct
 
 ## D3 Import Strategy
 
-The source file imports D3 from a CDN:
+The source imports D3 as a normal npm dependency, so the package works in Node and with any bundler.
 
-```javascript
-import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
-```
-
-This keeps the source directly usable in browsers and Jupyter notebooks without a
-build step. For testing, `vitest.config.js` aliases the CDN URL to the npm `d3`
-package so tests run against a local copy. The `npm run build` step marks the CDN
-URL as external so the minified bundle also preserves this import.
+`npm run build` swaps that import for a CDN address in the `.min.js` files, so those load directly in
+a browser with no install. Hiveplotlib's documentation always loads the newest released
+`hive_plot_element.min.js`, so check its notebook pages before each D3 release.
 
 ## CI
 

@@ -11,7 +11,7 @@
   "scripts": {
     "test": "vitest run --coverage",
     "test:watch": "vitest",
-    "build": "esbuild hive_plots_d3_viz.js --bundle --minify --format=esm --external:https://cdn.jsdelivr.net/npm/d3@7/+esm --outfile=hive_plots_d3_viz.min.js && esbuild hive_plot_element.js --bundle --minify --format=esm --external:https://cdn.jsdelivr.net/npm/d3@7/+esm --outfile=hive_plot_element.min.js"
+    "build": "esbuild hive_plots_d3_viz.js --bundle --minify --format=esm --alias:d3=https://cdn.jsdelivr.net/npm/d3@7/+esm --external:https://cdn.jsdelivr.net/npm/d3@7/+esm --outfile=hive_plots_d3_viz.min.js && esbuild hive_plot_element.js --bundle --minify --format=esm --alias:d3=https://cdn.jsdelivr.net/npm/d3@7/+esm --external:https://cdn.jsdelivr.net/npm/d3@7/+esm --outfile=hive_plot_element.min.js"
   },
   "repository": {
     "type": "git",
@@ -41,5 +41,8 @@
     "hive_plot_element.min.js",
     "LICENSE",
     "README.md"
-  ]
+  ],
+  "dependencies": {
+    "d3": "^7.0.0"
+  }
 }
