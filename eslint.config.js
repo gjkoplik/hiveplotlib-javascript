@@ -20,6 +20,6 @@ export default [
     },
   },
   {
-    ignores: ["*.min.js", "node_modules/", "coverage/"],
+    ignores: ["**/*.min.js", "**/node_modules/", "**/coverage/"],
   },
 ];

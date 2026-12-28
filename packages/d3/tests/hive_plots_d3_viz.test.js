@@ -32,7 +32,11 @@ function loadFixture(name) {
 }
 
 function loadExampleHivePlot() {
-  const path = resolve(import.meta.dirname, "..", "example_hive_plot.json");
+  const path = resolve(
+    import.meta.dirname,
+    "../../..",
+    "example_hive_plot.json",
+  );
   return JSON.parse(readFileSync(path, "utf8"));
 }
 

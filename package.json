@@ -1,20 +1,18 @@
 {
-  "name": "@hiveplotlib/d3",
-  "version": "0.3.0",
-  "description": "D3.js visualization for hiveplotlib JSON exports",
+  "name": "hiveplotlib-javascript",
+  "private": true,
+  "description": "JavaScript packages for visualizing Hiveplotlib hive plots",
   "type": "module",
-  "main": "hive_plots_d3_viz.js",
-  "exports": {
-    ".": "./hive_plots_d3_viz.js",
-    "./element": "./hive_plot_element.js"
-  },
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
-    "test": "vitest run --coverage",
-    "test:watch": "vitest",
-    "build": "esbuild hive_plots_d3_viz.js --bundle --minify --format=esm --external:https://cdn.jsdelivr.net/npm/d3@7/+esm --outfile=hive_plots_d3_viz.min.js && esbuild hive_plot_element.js --bundle --minify --format=esm --external:https://cdn.jsdelivr.net/npm/d3@7/+esm --outfile=hive_plot_element.min.js",
+    "test": "npm test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "check:d3": "scripts/check-d3.sh",
     "prepare": "husky"
   },
   "lint-staged": {
@@ -37,28 +35,9 @@
     "type": "git",
     "url": "https://github.com/gjkoplik/hiveplotlib-javascript.git"
   },
-  "homepage": "https://github.com/gjkoplik/hiveplotlib-javascript",
-  "bugs": {
-    "url": "https://github.com/gjkoplik/hiveplotlib-javascript/issues"
-  },
-  "keywords": [
-    "hive-plot",
-    "d3",
-    "visualization",
-    "network",
-    "hiveplotlib"
-  ],
   "author": "Gary Koplik",
   "engines": {
     "node": ">=20"
   },
-  "license": "MIT",
-  "files": [
-    "hive_plots_d3_viz.js",
-    "hive_plots_d3_viz.min.js",
-    "hive_plot_element.js",
-    "hive_plot_element.min.js",
-    "LICENSE",
-    "README.md"
-  ]
+  "license": "MIT"
 }
