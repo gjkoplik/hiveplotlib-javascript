@@ -140,7 +140,13 @@ with open("./data/minimal_hive_plot.json", "w") as f:
     f.write(hp.to_json())
 ```
 
-Then copy the updated file into this repo's `packages/d3/tests/fixtures/` directory.
+CI here compares our copies with the `data/` folder on Hiveplotlib's `master` branch
+(`scripts/check-hiveplotlib-files.mjs`). It is a separate check that doesn't block merging. If it
+fails, Hiveplotlib's files have changed there, so copy them again:
+
+1. On the `d3` branch, copy all four files from `data/`. `example_hive_plot.json` goes at the top level,
+   and the others go in `packages/d3/tests/fixtures/`.
+2. Do the same on `main`, after the `d3` pull request merges.
 
 ## D3 Import Strategy
 
