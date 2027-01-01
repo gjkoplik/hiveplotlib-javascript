@@ -60,6 +60,26 @@ jobs:
         with:
           working-directory: packages/d3
 
+  # Not a required check, so a new Hiveplotlib release can't block other pull
+  # requests while our copies catch up.
+  hiveplotlib-files:
+    runs-on: ubuntu-latest
+    if: github.event_name != 'release'
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Compare our JSON files with Hiveplotlib's
+        run: node scripts/check-hiveplotlib-files.mjs
+
   # Each package publishes from its own tag. D3 releases are tagged d3-v<version>
   # on the d3 branch.
   publish-d3:

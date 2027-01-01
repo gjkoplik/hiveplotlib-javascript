@@ -14,6 +14,8 @@ export default [
         CustomEvent: "readonly",
         customElements: "readonly",
         fetch: "readonly",
+        AbortSignal: "readonly",
+        process: "readonly",
         queueMicrotask: "readonly",
         setTimeout: "readonly",
       },
