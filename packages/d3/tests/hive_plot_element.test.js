@@ -2,11 +2,6 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 import { readFileSync } from "fs";
 import { resolve } from "path";
 
-vi.mock("https://cdn.jsdelivr.net/npm/d3@7/+esm", async (importOriginal) => {
-  const actual = await importOriginal();
-  return { ...actual };
-});
-
 // Import the element to trigger customElements.define
 import "../hive_plot_element.js";
 
