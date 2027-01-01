@@ -6,7 +6,7 @@
 import { readFile } from "node:fs/promises";
 import { isDeepStrictEqual } from "node:util";
 
-const SOURCE = "https://gitlab.com/hiveplotlib/hiveplotlib/-/raw/master/data/";
+const SOURCE = "https://gitlab.com/hiveplotlib/hiveplotlib/-/raw/53-scale-hiveplotlib-to-larger-networks/data/";
 const COPIES = [
   "example_hive_plot.json",
   "packages/d3/tests/fixtures/full_kwargs_hive_plot.json",
