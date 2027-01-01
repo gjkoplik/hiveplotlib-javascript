@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>@hiveplotlib/viewer dev</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        margin: 2rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>@hiveplotlib/viewer</h1>
+    <p>
+      <button id="sort">Re-sort</button>
+      <button id="split">Split repeat axes</button>
+    </p>
+    <div id="plot"></div>
+    <!-- run `npm run build` first -->
+    <script type="module">
+      import { HivePlot } from "./dist/viewer.min.js";
+
+      const load = async (name) =>
+        (await fetch(`tests/fixtures/${name}.json`)).json();
+      const exports = [await load("by_low"), await load("by_high")];
+      const plot = new HivePlot("#plot", exports[0]);
+
+      let current = 0;
+      document.getElementById("sort").onclick = () => {
+        current = 1 - current;
+        plot.transitionTo(exports[current]);
+      };
+      document.getElementById("split").onclick = () => {
+        // finish any move first, so the split starts from a whole export
+        plot.transition(exports[current]).seek(1);
+        plot.splitRepeatAxes({ duration: 2000 });
+      };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "name": "@hiveplotlib/viewer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Interactive, animated hive plots from Hiveplotlib's JSON export",
+  "type": "module",
+  "exports": "./src/index.js",
+  "scripts": {
+    "test": "vitest run --coverage",
+    "test:watch": "vitest",
+    "build": "esbuild src/index.js --bundle --minify --format=esm --outfile=dist/viewer.min.js"
+  },
+  "files": [
+    "src",
+    "dist"
+  ],
+  "dependencies": {
+    "d3-interpolate": "^3.0.0",
+    "d3-scale-chromatic": "^3.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gjkoplik/hiveplotlib-javascript.git",
+    "directory": "packages/viewer"
+  },
+  "homepage": "https://github.com/gjkoplik/hiveplotlib-javascript/tree/main/packages/viewer",
+  "bugs": {
+    "url": "https://github.com/gjkoplik/hiveplotlib-javascript/issues"
+  },
+  "keywords": [
+    "hive-plot",
+    "visualization",
+    "network",
+    "hiveplotlib"
+  ],
+  "author": "Gary Koplik",
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "vite": "^8.4.6",
+    "webpack": "^5.114.4"
+  }
+}

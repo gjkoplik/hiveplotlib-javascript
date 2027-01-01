@@ -2,3 +2,5 @@ node_modules
 coverage
 *.min.js
 package-lock.json
+dist
+packages/viewer/tests/fixtures
